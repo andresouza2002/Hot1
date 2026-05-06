@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<title>Vanessa Costa</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(22,137,232,.18), transparent 35%),
+    #edf5fb;
+  color: #0f172a;
+}
+
+.app {
+  max-width: 430px;
+  margin: 10px auto;
+  padding: 10px;
+  border: 2px solid #2563eb;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #f8fbff, #eef7ff);
+  box-shadow:
+    0 0 0 6px rgba(37,99,235,.08),
+    0 22px 50px rgba(37,99,235,.22);
+}
+
+.card {
+  background: #f8fbff;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #d7e8f7;
+  box-shadow: 0 14px 34px rgba(22,137,232,.10);
+}
+
+.cover {
+  width: 100%;
+  height: 150px;
+  background-image:
+    linear-gradient(to bottom, rgba(0,0,0,.02), rgba(0,0,0,.16)),
+    url("capa.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+/* CURTIDAS SOBRE A CAPA */
+.likes-badge {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  background: rgba(248,251,255,.92);
+  color: #1689e8;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(215,232,247,.9);
+  box-shadow: 0 10px 24px rgba(15,23,42,.16);
+  backdrop-filter: blur(10px);
+}
+
+.content {
+  padding: 18px;
+}
+
+.avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 4px solid #f8fbff;
+  margin-top: -50px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  box-shadow: 0 10px 26px rgba(15,23,42,.18);
+  position: relative;
+  z-index: 2;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  margin-top: 9px;
+}
+
+.username {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.bio {
+  margin-top: 13px;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 400;
+  max-height: 60px;
+  overflow: hidden;
+  transition: .35s ease;
+}
+
+.bio.open {
+  max-height: 220px;
+}
+
+.more {
+  color: #1689e8;
+  font-weight: 700;
+  margin-top: 7px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.more:hover {
+  opacity: .8;
+}
+
+/* TELEGRAM CTA */
+.telegram {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #e6f4ff, #f8fcff);
+  padding: 11px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid #bfe3ff;
+  box-shadow:
+    0 10px 22px rgba(0,136,204,.20),
+    inset 0 1px 0 rgba(255,255,255,.9);
+  transition: .22s ease;
+}
+
+.telegram:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 14px 28px rgba(0,136,204,.26),
+    inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+.telegram:active {
+  transform: scale(.97);
+}
+
+.telegram img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.telegram span {
+  font-weight: 800;
+  color: #0088cc;
+  font-size: 13px;
+}
+
+#planos {
+  margin-top: 22px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  scroll-margin-top: 20px;
+}
+
+/* PLANOS CTA PREMIUM */
+.plan {
+  margin-top: 12px;
+  padding: 17px 20px;
+  border-radius: 999px;
+  border: none;
+  width: 100%;
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, #0f8ee8 0%, #35b8fb 55%, #8bdfff 100%);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 14px 30px rgba(22,137,232,.32),
+    inset 0 1px 0 rgba(255,255,255,.45);
+  animation: softPulse 2.8s infinite;
+  transition: .2s ease;
+}
+
+.plan::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 85%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.48), transparent);
+  transform: skewX(-18deg);
+  animation: shine 3.6s infinite;
+}
+
+.plan:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 36px rgba(22,137,232,.38),
+    inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+.plan:active {
+  transform: scale(.975);
+}
+
+.plan span {
+  position: relative;
+  z-index: 2;
+}
+
+.price {
+  text-align: right;
+  line-height: 1.15;
+}
+
+.old {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: line-through;
+  opacity: .82;
+}
+
+.plan.best {
+  background: linear-gradient(135deg, #075fc9 0%, #1198ef 55%, #6dd8ff 100%);
+  box-shadow:
+    0 18px 38px rgba(7,95,201,.36),
+    inset 0 1px 0 rgba(255,255,255,.48);
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 6px;
+  background: rgba(255,255,255,.95);
+  color: #1689e8;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 4px 8px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+@keyframes softPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.018); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shine {
+  0% { left: -130%; }
+  42% { left: 135%; }
+  100% { left: 135%; }
+}
+
+/* GALERIA */
+.gallery-card {
+  margin-top: 15px;
+  background: #f8fbff;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #d7e8f7;
+  box-shadow: 0 14px 34px rgba(22,137,232,.12);
+}
+
+.gallery {
+  position: relative;
+  height: 310px;
+  background: #dcefff;
+}
+
+.slide {
+  display: none;
+  height: 100%;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img,
+.slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* SETAS CTA */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(248,251,255,.9);
+  color: #1689e8;
+  border: 1px solid rgba(215,232,247,.9);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 24px;
+  font-weight: 800;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 10px 24px rgba(15,23,42,.18);
+  backdrop-filter: blur(8px);
+  transition: .2s ease;
+}
+
+.arrow:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.arrow:active {
+  transform: translateY(-50%) scale(.94);
+}
+
+.left { left: 10px; }
+.right { right: 10px; }
+
+/* CTA ASSINE JÁ */
+.gallery-cta {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #0f8ee8, #64d3ff);
+  color: #fff;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 6;
+  box-shadow:
+    0 12px 28px rgba(0,0,0,.26),
+    inset 0 1px 0 rgba(255,255,255,.45);
+  animation: ctaPulse 2s infinite;
+  transition: .2s ease;
+}
+
+.gallery-cta:hover {
+  background: linear-gradient(135deg, #0677d4, #45c7ff);
+}
+
+.gallery-cta:active {
+  transform: translateX(-50%) scale(.95);
+}
+
+@keyframes ctaPulse {
+  0% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.06); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+.actions {
+  padding: 13px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #0f172a;
+  background: #f8fbff;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 14px;
+  max-width: 270px;
+  background: rgba(248,251,255,.96);
+  padding: 10px 13px;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(15,23,42,.16);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: .35s ease;
+  z-index: 20;
+  border: 1px solid #d7e8f7;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <div class="card">
+    <div class="cover">
+      <div class="likes-badge">♡ 21.6K</div>
+    </div>
+
+    <div class="content">
+
+      <img class="avatar" src="perfil.jpg">
+
+      <div class="name">Vanessa Costa ✔</div>
+      <div class="username">@diabaloira</div>
+
+      <div id="bio" class="bio">
+        Aqui você terá acesso a todos os meus conteúdos exclusivos, mídias VIP e atualizações frequentes. Mais de 300 mídias já disponíveis assim que você entra + conteúdos novos no perfil.
+      </div>
+
+      <div class="more" onclick="toggleBio()">Ler mais</div>
+
+      <div class="telegram" onclick="window.open('https://t.me/Vanessaloiraoficial_bot?start=START')">
+        <img src="telegram.png">
+        <span>Telegram VIP</span>
+      </div>
+
+      <h3 id="planos">Assinaturas</h3>
+
+      <button class="plan" onclick="goCheckout('https://paylume.fans/c/onlyfans-1-m-s-a6f3')">
+        <span>1 Mês</span>
+        <span class="price">
+          <span class="old">De R$ 69,90</span>
+          R$ 19,90
+        </span>
+      </button>
+
+      <button class="plan" onclick="goCheckout('https://paylume.fans/c/onlyfans-3-meses')">
+        <span>3 meses</span>
+        <span class="price">
+          <span class="old">De R$ 129,70</span>
+          R$ 29,90
+        </span>
+      </button>
+
+      <button class="plan best" onclick="goCheckout('https://paylume.fans/c/onlyfans-vitalicio')">
+        <span>Vitalício <span class="badge">MAIS VENDIDO</span></span>
+        <span class="price">
+          <span class="old">De R$ 199,90</span>
+          R$ 49,90
+        </span>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="gallery-card">
+    <div class="gallery">
+
+      <button class="arrow left" onclick="prevSlide()">‹</button>
+      <button class="arrow right" onclick="nextSlide()">›</button>
+
+      <div class="slide active">
+        <video autoplay muted loop playsinline>
+          <source src="video.mp4">
+        </video>
+      </div>
+
+      <div class="slide">
+        <img src="post.jpg">
+      </div>
+
+      <div class="slide">
+        <img src="post2.jpg">
+      </div>
+
+      <div class="gallery-cta" onclick="scrollToPlanos()">Assine Já</div>
+
+    </div>
+
+    <div class="actions">
+      ❤️ 11 mil curtidas • 89 comentários
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let currentSlide = 0;
+
+function nextSlide(){
+  const slides = document.querySelectorAll(".slide");
+  currentSlide = (currentSlide + 1) % slides.length;
+  update();
+}
+
+function prevSlide(){
+  const slides = document.querySelectorAll(".slide");
+  currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+  update();
+}
+
+function update(){
+  const slides = document.querySelectorAll(".slide");
+  slides.forEach((s,i)=>s.classList.toggle("active", i===currentSlide));
+}
+
+function toggleBio(){
+  const bio = document.getElementById("bio");
+  const btn = document.querySelector(".more");
+
+  bio.classList.toggle("open");
+  btn.innerText = bio.classList.contains("open") ? "Mostrar menos" : "Ler mais";
+}
+
+function scrollToPlanos(){
+  document.getElementById("planos").scrollIntoView({behavior:"smooth"});
+}
+
+function goCheckout(link){
+  showToast();
+  setTimeout(() => {
+    window.location.href = link;
+  }, 350);
+}
+
+/* TOAST */
+const buyers = [
+  "Lucas L****","João S****","Pedro A****","Gabriel M****","Rafael C****",
+  "Matheus P****","Bruno F****","Gustavo R****","Felipe O****","André B****",
+  "Thiago N****","Caio V****","Leonardo D****","Henrique T****","Daniel G****",
+  "Eduardo L****","Vinícius M****","Rodrigo S****","Marcelo A****","Diego C****",
+  "Renan P****","Leandro F****","Igor R****","Alexandre O****","Fábio N****",
+  "Murilo V****","Samuel D****","Vitor T****","Alan G****","César L****",
+  "Roberto M****","Paulo S****","Luiz A****","Fernando C****","Júlio P****",
+  "Danilo F****","Wesley R****","Ruan O****","Otávio N****","Cristiano V****"
+];
+
+const plans = ["1 Mês","3 meses","Vitalício"];
+
+function showToast(){
+  const t = document.getElementById("toast");
+  const name = buyers[Math.floor(Math.random()*buyers.length)];
+  const plan = plans[Math.floor(Math.random()*plans.length)];
+
+  t.innerHTML = `🔥 ${name} acabou de comprar ${plan}`;
+  t.classList.add("show");
+
+  setTimeout(()=>t.classList.remove("show"),3000);
+}
+
+setInterval(showToast, 16000);
+</script>
+
+</body>
+</html>
